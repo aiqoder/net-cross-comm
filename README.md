@@ -24,13 +24,13 @@
 ### 方式一：一键安装（推荐）
 
 每个 Release 均附带 `install.sh`，可直接通过 CDN / ghproxy 执行，无需克隆仓库。  
-将下文中的 `v2.0.0` 替换为 [Releases](https://github.com/aiqoder/net-cross-comm/releases) 中的实际版本号。
+**默认安装 latest 最新版**；也可在命令末尾加 `-v v2.0.1` 指定版本。
 
 #### 安装服务端
 
 ```bash
 curl -fsSL \
-  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/download/v2.0.0/install.sh \
+  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
   | sudo bash -s -- server
 ```
 
@@ -54,7 +54,7 @@ sudo cat /var/lib/chirp/.env
 
 ```bash
 curl -fsSL \
-  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/download/v2.0.0/install.sh \
+  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
   | sudo GHPROXY=https://ghproxy.net bash -s -- client \
       -s SERVER_IP:15001 \
       -k YOUR_KEY
@@ -70,7 +70,7 @@ curl -fsSL \
 
 | 参数 / 环境变量 | 说明 |
 |----------------|------|
-| `-v, --version` | Release tag，如 `v2.0.0`（从 Release 页 `curl` 时通常可省略，脚本已绑定版本） |
+| `-v, --version` | Release tag，如 `v2.0.1`（默认 `latest` 安装最新版） |
 | `-p, --proxy` | ghproxy 前缀，如 `https://ghproxy.net` |
 | `GHPROXY` | 同上，用于加速下载二进制与脚本包 |
 | `-s, --server` | 客户端：服务端地址，如 `1.2.3.4:15001` |
@@ -80,16 +80,8 @@ curl -fsSL \
 
 ```bash
 export GHPROXY=https://ghproxy.net
-curl -fsSL "${GHPROXY}/https://github.com/aiqoder/net-cross-comm/releases/download/v2.0.0/install.sh" \
+curl -fsSL "${GHPROXY}/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh" \
   | sudo -E bash -s -- server
-```
-
-安装最新版（需能访问 GitHub API）：
-
-```bash
-curl -fsSL \
-  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
-  | sudo bash -s -- server
 ```
 
 ### 方式二：手动下载二进制
