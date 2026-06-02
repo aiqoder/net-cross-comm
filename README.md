@@ -26,7 +26,8 @@
 每个 Release 均附带 `install.sh`，可直接通过 GitHub 加速代理执行，无需克隆仓库。  
 **默认安装 latest 最新版**；也可在命令末尾加 `-v v2.0.1` 指定版本。
 
-国内网络建议使用 **`https://gh-proxy.com`** 作为 curl 代理前缀（同时支持 GitHub API 与 Release 下载；`ghproxy.net` 对 API 常返回 403，无法解析 `latest` 版本）。
+国内网络建议使用 **`https://gh-proxy.com`** 作为 `GHPROXY`（仅加速 `github.com` 资源下载）。  
+`GHPROXY` **不要**用于 `api.github.com`；安装脚本会通过 `releases/latest` 重定向解析版本，无需 API 代理。
 
 #### 安装服务端
 
