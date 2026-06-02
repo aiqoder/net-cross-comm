@@ -23,15 +23,17 @@
 
 ### 方式一：一键安装（推荐）
 
-每个 Release 均附带 `install.sh`，可直接通过 CDN / ghproxy 执行，无需克隆仓库。  
+每个 Release 均附带 `install.sh`，可直接通过 GitHub 加速代理执行，无需克隆仓库。  
 **默认安装 latest 最新版**；也可在命令末尾加 `-v v2.0.1` 指定版本。
+
+国内网络建议使用 **`https://gh-proxy.com`** 作为 curl 代理前缀（同时支持 GitHub API 与 Release 下载；`ghproxy.net` 对 API 常返回 403，无法解析 `latest` 版本）。
 
 #### 安装服务端
 
 ```bash
 curl -fsSL \
-  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
-  | sudo bash -s -- server
+  https://gh-proxy.com/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
+  | sudo GHPROXY=https://gh-proxy.com bash -s -- server
 ```
 
 安装完成后：
@@ -54,8 +56,8 @@ sudo cat /var/lib/chirp/.env
 
 ```bash
 curl -fsSL \
-  https://ghproxy.net/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
-  | sudo GHPROXY=https://ghproxy.net bash -s -- client \
+  https://gh-proxy.com/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh \
+  | sudo GHPROXY=https://gh-proxy.com bash -s -- client \
       -s SERVER_IP:15001 \
       -k YOUR_KEY
 ```
@@ -71,17 +73,25 @@ curl -fsSL \
 | 参数 / 环境变量 | 说明 |
 |----------------|------|
 | `-v, --version` | Release tag，如 `v2.0.1`（默认 `latest` 安装最新版） |
-| `-p, --proxy` | ghproxy 前缀，如 `https://ghproxy.net` |
-| `GHPROXY` | 同上，用于加速下载二进制与脚本包 |
+| `-p, --proxy` | GitHub 加速前缀，如 `https://gh-proxy.com` |
+| `GHPROXY` | 同上，用于加速下载二进制、脚本包及 GitHub API |
 | `-s, --server` | 客户端：服务端地址，如 `1.2.3.4:15001` |
 | `-k, --key` | 客户端：认证密钥（须与服务端 `CHIRP_KEY` 一致） |
 
-国内网络建议全程使用 ghproxy，例如：
+国内网络建议全程使用同一代理前缀，例如：
 
 ```bash
-export GHPROXY=https://ghproxy.net
+export GHPROXY=https://gh-proxy.com
 curl -fsSL "${GHPROXY}/https://github.com/aiqoder/net-cross-comm/releases/latest/download/install.sh" \
   | sudo -E bash -s -- server
+```
+
+若代理不可用，可显式指定版本（跳过 GitHub API 解析）：
+
+```bash
+curl -fsSL \
+  https://gh-proxy.com/https://github.com/aiqoder/net-cross-comm/releases/download/v2.0.2/install.sh \
+  | sudo bash -s -- server -v v2.0.2 -p https://gh-proxy.com
 ```
 
 ### 方式二：手动下载二进制
@@ -194,7 +204,7 @@ sudo systemctl daemon-reload
 ## 常见问题
 
 **Q: 下载很慢或超时？**  
-A: 使用 `GHPROXY=https://ghproxy.net`（或 `https://mirror.ghproxy.com`）后重试安装命令。
+A: 设置 `GHPROXY=https://gh-proxy.com` 后重试（curl 入口与安装脚本内下载需使用同一前缀）。备选：`https://gh-proxy.org`。若仍失败，改用 `-v v2.0.2` 指定版本，或从 Releases 手动下载二进制后用 `-l` 本地安装。
 
 **Q: 客户端连不上服务端？**  
 A: 确认防火墙已放行 gRPC 端口（默认 `15001`），且客户端 `CHIRP_KEY` 与服务端 `.env` 中一致。
